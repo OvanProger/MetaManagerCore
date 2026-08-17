@@ -1,0 +1,8 @@
+/bin/*
+/obj/*
+!/bin/.gitkeep
+!/obj/.gitkeep
+*.exe
+*.obj
+*.o
+*.d

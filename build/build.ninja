@@ -1,0 +1,34 @@
+cc = gcc
+cflags = -std=gnu11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Isource
+builddir = obj/ninja
+objdir = $builddir
+
+rule cc
+  command = $cc $cflags -MMD -MF $out.d -c $in -o $out
+  description = CC $out
+  depfile = $out.d
+  deps = gcc
+
+rule link
+  command = $cc $in -o $out
+  description = LINK $out
+
+build $objdir/source/example_1_main.o: cc source/example_1_main.c
+build $objdir/source/example_2_main.o: cc source/example_2_main.c
+build $objdir/source/metacore/metadata.o: cc source/metacore/metadata.c
+build $objdir/source/metacore/interfaces.o: cc source/metacore/interfaces.c
+build $objdir/source/metacore/module_manager.o: cc source/metacore/module_manager.c
+build $objdir/source/modules/metadata_core/metadata_core.o: cc source/modules/metadata_core/metadata_core.c
+build $objdir/source/modules/counter/counter.o: cc source/modules/counter/counter.c
+build $objdir/source/modules/monitor/monitor.o: cc source/modules/monitor/monitor.c
+build $objdir/source/modules/console/console.o: cc source/modules/console/console.c
+build $objdir/source/modules/cycle/cycle.o: cc source/modules/cycle/cycle.c
+build $objdir/source/modules/example_values/example_values.o: cc source/modules/example_values/example_values.c
+build $objdir/source/modules/example_randomizer/example_randomizer.o: cc source/modules/example_randomizer/example_randomizer.c
+
+build bin/example_1.exe: link $objdir/source/example_1_main.o $objdir/source/metacore/metadata.o $objdir/source/metacore/interfaces.o $objdir/source/metacore/module_manager.o $objdir/source/modules/metadata_core/metadata_core.o $objdir/source/modules/counter/counter.o $objdir/source/modules/monitor/monitor.o $objdir/source/modules/console/console.o $objdir/source/modules/cycle/cycle.o
+build bin/example_2.exe: link $objdir/source/example_2_main.o $objdir/source/metacore/metadata.o $objdir/source/metacore/interfaces.o $objdir/source/metacore/module_manager.o $objdir/source/modules/metadata_core/metadata_core.o $objdir/source/modules/example_values/example_values.o $objdir/source/modules/example_randomizer/example_randomizer.o
+build example_1: phony bin/example_1.exe
+build example_2: phony bin/example_2.exe
+build all: phony example_1 example_2
+default all
